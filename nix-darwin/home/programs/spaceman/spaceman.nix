@@ -94,10 +94,20 @@ let
           sleep 0.5
         done
       }
-      reopen() {
-        if agent_gone; then
-          /usr/bin/open -a /Applications/Spaceman.app
-        fi
+      stage=tiling
+      recover() {
+        case $stage in
+          paused)
+            "${spaceman}" ctl resume >/dev/null 2>&1 || true
+            ;;
+          quitting)
+            if wait_for 60 agent_gone; then
+              /usr/bin/open -a /Applications/Spaceman.app
+            else
+              echo "Spaceman is still shutting down; open it once it exits" >&2
+            fi
+            ;;
+        esac
       }
 
       if [[ ! -x "${spaceman}" ]]; then
@@ -123,16 +133,18 @@ let
       done
       wait_for 30 status_is '.busy | not' || true
 
+      trap recover EXIT
+      trap 'exit 130' INT TERM
+      stage=paused
       "${spaceman}" ctl pause >/dev/null
       if ! wait_for 30 status_is '.mode == "paused" and (.busy | not)'; then
-        "${spaceman}" ctl resume >/dev/null || true
         echo "Spaceman did not pause" >&2
         exit 1
       fi
-      trap reopen EXIT
+      stage=quitting
       "${spaceman}" ctl quit >/dev/null
       if ! wait_for 30 agent_gone; then
-        echo "Spaceman did not quit" >&2
+        echo "Spaceman did not quit within 30 s" >&2
         exit 1
       fi
 
@@ -173,6 +185,7 @@ let
       jq -r '.extra[] | "added \(.) as a column on the right: it is not in the layout"' <<<"$arranged"
 
       /usr/bin/open -a /Applications/Spaceman.app
+      stage=reopened
       if ! wait_for 60 status_is '.mode == "automatic" and (.busy | not)'; then
         echo "Spaceman did not resume tiling; the previous state is in ${arrangeBackup}" >&2
         exit 1
