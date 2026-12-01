@@ -287,3 +287,6 @@ action = "float"
 [[workspaces]]
 workspace = 1
 monitor = "LC49G95T"
+
+[labs]
+window_overlay = true
