@@ -342,3 +342,6 @@ action = "float"
 [[rules]]
 bundle_id = "com.apple.iphonesimulator"
 action = "float"
+
+[labs]
+window_overlay = true
