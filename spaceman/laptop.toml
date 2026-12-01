@@ -2,6 +2,7 @@ version = 1
 
 [settings]
 mouse_follows_focus = "display"
+update_channel = "dev"
 
 [settings.gaps]
 inner = 5
