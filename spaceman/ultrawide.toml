@@ -1,6 +1,9 @@
 # Spaceman configuration.
 version = 1
 
+[settings]
+update_channel = "dev"
+
 [settings.gaps]
 inner = 6
 top = 6
