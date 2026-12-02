@@ -66,7 +66,7 @@
     opentofu
     terraform
     packer
-    # ansible
+    ansible
     buildkit
 
     # Development Services
