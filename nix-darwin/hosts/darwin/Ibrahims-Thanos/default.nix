@@ -1,4 +1,4 @@
-{ username, ... }:
+{ username, pkgs, ... }:
 {
   # Host-specific configuration for Ibrahims-Thanos
 
@@ -6,6 +6,19 @@
     ./packages.nix
     ./homebrew.nix
   ];
+
+  nix.linux-builder = {
+    enable = true;
+    package = pkgs.darwin.linux-builder-vz;
+    systems = [
+      "aarch64-linux"
+      "x86_64-linux"
+    ];
+    supportedFeatures = [
+      "benchmark"
+      "big-parallel"
+    ];
+  };
 
   home-manager.users.${username}.home.file.".config/git-identity".text = ''
     [user]
