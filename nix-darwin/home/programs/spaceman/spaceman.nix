@@ -4,6 +4,8 @@ let
   profiles = "${config.home.homeDirectory}/dotfiles/spaceman";
   active = "${config.xdg.stateHome}/spaceman/config.toml";
   movedProfile = "${config.xdg.stateHome}/spaceman/moved-profile";
+  pendingProfile = "${config.xdg.stateHome}/spaceman/pending-profile";
+  profileSettle = 30;
   ultrawideDisplay = "LC49G95T";
   log = "${config.home.homeDirectory}/Library/Logs/spaceman-profile.log";
   workspaceState = "${config.home.homeDirectory}/Library/Application Support/Spaceman/workspace-state.json";
@@ -40,12 +42,31 @@ let
       if [[ ! -x "${spaceman}" ]]; then
         exit 0
       fi
+      if [[ "$(/usr/sbin/ioreg -n Root -d1 -a | /usr/bin/plutil -extract IOConsoleLocked raw -o - -)" == true ]]; then
+        exit 0
+      fi
 
       profile=$(current_profile)
 
       target="${profiles}/$profile.toml"
       current=$(readlink "${active}" || true)
-      if [[ "$current" != "$target" ]]; then
+      pending=$(cat "${pendingProfile}" 2>/dev/null || true)
+      if [[ "$current" == "$target" ]]; then
+        if [[ -n "$pending" ]]; then
+          rm -f "${pendingProfile}"
+          echo "$(date -u +%FT%TZ) kept the $profile profile, the display change did not last ${toString profileSettle} s"
+        fi
+      else
+        now=$(date +%s)
+        if [[ "''${pending% *}" != "$profile" ]]; then
+          echo "$profile $now" >"${pendingProfile}"
+          echo "$(date -u +%FT%TZ) displays changed, switching to the $profile profile if it lasts ${toString profileSettle} s"
+          exit 0
+        fi
+        if ((now - ''${pending#* } < ${toString profileSettle})); then
+          exit 0
+        fi
+        rm -f "${pendingProfile}"
         mkdir -p "$(dirname "${active}")"
         ln -sfn "$target" "${active}.next"
         mv -fT "${active}.next" "${active}"
