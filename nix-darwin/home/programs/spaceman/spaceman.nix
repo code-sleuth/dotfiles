@@ -57,6 +57,7 @@ let
           echo "$(date -u +%FT%TZ) kept the $profile profile, the display change did not last ${toString profileSettle} s"
         fi
       else
+        mkdir -p "$(dirname "${active}")"
         now=$(date +%s)
         if [[ "''${pending% *}" != "$profile" ]]; then
           echo "$profile $now" >"${pendingProfile}"
@@ -67,7 +68,6 @@ let
           exit 0
         fi
         rm -f "${pendingProfile}"
-        mkdir -p "$(dirname "${active}")"
         ln -sfn "$target" "${active}.next"
         mv -fT "${active}.next" "${active}"
         touch "$target"
