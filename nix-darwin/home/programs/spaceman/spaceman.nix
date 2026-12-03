@@ -43,6 +43,7 @@ let
         exit 0
       fi
       if [[ "$(/usr/sbin/ioreg -n Root -d1 -a | /usr/bin/plutil -extract IOConsoleLocked raw -o - -)" == true ]]; then
+        rm -f "${pendingProfile}"
         exit 0
       fi
 
