@@ -8,5 +8,6 @@
     ./bat/bat.nix
     ./go/go.nix
     ./spaceman/spaceman.nix
+    ./turbo/turbo.nix
   ];
 }
