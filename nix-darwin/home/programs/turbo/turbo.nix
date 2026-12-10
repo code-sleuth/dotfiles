@@ -7,11 +7,18 @@ let
     name = "turbo-cache-trim";
     runtimeInputs = [ pkgs.findutils pkgs.coreutils ];
     text = ''
-      find "${projects}" \( -name node_modules -o -name .git \) -prune -o -type d -path '*/.turbo/cache' -print -prune |
-        while read -r cache; do
-          removed=$(find "$cache" -ignore_readdir_race -type f -mtime +${toString keepDays} -print -delete | wc -l)
-          echo "$(date -u +%FT%TZ) removed $removed files written more than ${toString keepDays} days ago from $cache"
+      shopt -s lastpipe
+      failed=0
+      find "${projects}" \( -name node_modules -o -name .git \) -prune -o -type d -path '*/.turbo/cache' -print0 -prune |
+        while IFS= read -r -d "" cache; do
+          if removed=$(find "$cache" -ignore_readdir_race -type f -mtime +${toString keepDays} -delete -print | wc -l); then
+            echo "$(date -u +%FT%TZ) removed $removed files written more than ${toString keepDays} days ago from $cache"
+          else
+            echo "$(date -u +%FT%TZ) removed $removed files from $cache, then stopped on the error above"
+            failed=1
+          fi
         done
+      exit "$failed"
     '';
   };
 in
