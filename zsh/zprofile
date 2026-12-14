@@ -1,5 +1,10 @@
 # Programs
-export EDITOR='nvim'
+if [[ $OSTYPE == darwin* ]]; then
+  export EDITOR='nvim'
+else
+  export EDITOR='hx'
+  export GIT_EDITOR='hx'
+fi
 export TERMINAL='footclient'
 export BROWSER='zen'
 export PAGER='less'
@@ -59,7 +64,9 @@ unset MAIL
 unset DEBUGINFOD_URLS
 
 
-eval "$(/opt/homebrew/bin/brew shellenv)"
+if [[ $OSTYPE == darwin* ]]; then
+  eval "$(/opt/homebrew/bin/brew shellenv)"
+fi
 
 export NVM_DIR="$HOME/.nvm"
 # Put the latest installed node on PATH cheaply. Sourcing nvm.sh here costs
