@@ -6,7 +6,10 @@
 , ...
 }:
 {
-  imports = [ ./programs ];
+  imports = [
+    ./programs
+    ./shell.nix
+  ];
 
   home.stateVersion = "23.05";
 
@@ -18,14 +21,6 @@
 
   # Dotfile management through Home Manager
   home.file = {
-    ".zshrc" = {
-      source = ../../zsh/zshrc;
-      enable = true;
-    };
-    ".zprofile" = {
-      source = ../../zsh/zprofile;
-      enable = true;
-    };
     ".config/skhd" = {
       source = ../../skhd;
       enable = false;
@@ -54,20 +49,8 @@
       source = ../../sketchybar;
       enable = true;
     };
-    ".config/git" = {
-      source = ../../git;
-      enable = true;
-    };
-    ".config/atuin" = {
-      source = ../../atuin;
-      enable = true;
-    };
     ".config/ledger" = {
       source = ../../ledger;
-      enable = true;
-    };
-    ".lesskey" = {
-      source = ../../less;
       enable = true;
     };
     ".config/neofetch" = {
@@ -102,14 +85,6 @@
       source = ../../wezterm;
       enable = true;
     };
-    ".config/starship.toml" = {
-      source = ../../starship/starship.toml;
-      enable = true;
-    };
-    ".config/scripts" = {
-      source = ../../scripts;
-      enable = true;
-    };
     ".config/btop" = {
       source = ../../btop;
       enable = true;
@@ -126,31 +101,11 @@
       source = ../../pi/agent/models.json;
       enable = true;
     };
-    ".zsh/plugins/zsh-autosuggestions" = {
-      source = "${pkgs.zsh-autosuggestions}/share/zsh-autosuggestions";
-      enable = true;
-    };
-    ".zsh/plugins/zsh-syntax-highlighting" = {
-      source = "${pkgs.zsh-syntax-highlighting}/share/zsh-syntax-highlighting";
-      enable = true;
-    };
-    ".zsh/plugins/fzf-tab" = {
-      source = "${pkgs.zsh-fzf-tab}/share/fzf-tab";
-      enable = true;
-    };
     ".local/share/nushell/.keep" = {
       text = "";
       enable = true;
     };
     ".cache/nushell/.keep" = {
-      text = "";
-      enable = true;
-    };
-    ".cache/starship/.keep" = {
-      text = "";
-      enable = true;
-    };
-    ".cache/carapace/.keep" = {
       text = "";
       enable = true;
     };
