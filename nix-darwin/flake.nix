@@ -23,6 +23,7 @@
       system = "aarch64-darwin";
       stateVersion = "24.05";
       libx = import ./lib { inherit inputs outputs stateVersion; };
+      linuxPkgs = nixpkgs-unstable.legacyPackages.x86_64-linux;
 
 
     in
@@ -30,6 +31,15 @@
       darwinConfigurations = {
         Ibrahims-Thanos = libx.mkDarwin { hostname = "Ibrahims-Thanos"; };
         Ibrahims-MBP = libx.mkDarwin { hostname = "Ibrahims-MBP"; };
+      };
+
+      homeConfigurations."code@dev-1" = home-manager.lib.homeManagerConfiguration {
+        pkgs = linuxPkgs;
+        extraSpecialArgs = {
+          inherit inputs;
+          unstablePkgs = linuxPkgs;
+        };
+        modules = [ ./home/dev-1.nix ];
       };
 
       # Expose the package set, including overlays, for convenience.

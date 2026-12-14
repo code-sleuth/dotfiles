@@ -1,0 +1,64 @@
+{ config, pkgs, ... }:
+let
+  email = "code.ibra@gmail.com";
+  signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDZp/SASXTPIN1vwqNykbSaB796ysbhezGvFJFAwt1W5";
+in
+{
+  imports = [
+    ./shell.nix
+    ./programs/bat/bat.nix
+    ./programs/helix/helix.nix
+  ];
+
+  home.username = "code";
+  home.homeDirectory = "/work/code";
+  home.stateVersion = "27.05";
+
+  home.packages = with pkgs; [
+    atuin
+    carapace
+    cilium-cli
+    delve
+    diff-so-fancy
+    eza
+    fd
+    fzf
+    gh
+    go
+    kind
+    kubectl
+    kubernetes-helm
+    ripgrep
+    starship
+    yq-go
+    zoxide
+  ];
+
+  home.file.".config/git-identity".text = ''
+    [user]
+        email = ${email}
+        signingkey = ${config.home.homeDirectory}/.ssh/github-signing
+    [gpg]
+        format = ssh
+    [gpg "ssh"]
+        allowedSignersFile = ${config.home.homeDirectory}/.config/git-allowed-signers
+    [credential "https://github.com"]
+        helper =
+        helper = !${pkgs.gh}/bin/gh auth git-credential
+  '';
+
+  home.file.".config/git-allowed-signers".text = ''
+    ${email} namespaces="git" ${signingKey}
+  '';
+
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+    settings."github.com" = {
+      IdentityFile = "${config.home.homeDirectory}/.ssh/homelab-read-only";
+      IdentitiesOnly = "yes";
+    };
+  };
+
+  programs.home-manager.enable = true;
+}
