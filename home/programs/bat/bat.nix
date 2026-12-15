@@ -28,15 +28,15 @@
     # "rose-pine"), not from the tmTheme's internal <name> ("Rosé Pine").
     themes = {
       rose-pine = {
-        src = ../../../../bat/themes;
+        src = ../../../bat/themes;
         file = "rose-pine.tmTheme";
       };
       rose-pine-moon = {
-        src = ../../../../bat/themes;
+        src = ../../../bat/themes;
         file = "rose-pine-moon.tmTheme";
       };
       rose-pine-dawn = {
-        src = ../../../../bat/themes;
+        src = ../../../bat/themes;
         file = "rose-pine-dawn.tmTheme";
       };
     };

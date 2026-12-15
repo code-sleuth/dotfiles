@@ -9,7 +9,7 @@
   # cal.sh: next-meeting widget for the status bar (reads macOS Calendar via
   # `ical-buddy`). Deployed executable so tmux can run it from a #() segment.
   xdg.configFile."tmux/scripts/cal.sh" = {
-    source = ../../../../tmux/scripts/cal.sh;
+    source = ../../../tmux/scripts/cal.sh;
     executable = true;
   };
 

@@ -5,9 +5,9 @@ let
 in
 {
   imports = [
-    ./shell.nix
-    ./programs/bat/bat.nix
-    ./programs/helix/helix.nix
+    ../../../home/shell.nix
+    ../../../home/programs/bat/bat.nix
+    ../../../home/programs/helix/helix.nix
   ];
 
   home.username = "code";

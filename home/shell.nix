@@ -2,31 +2,31 @@
 {
   home.file = {
     ".zshrc" = {
-      source = ../../zsh/zshrc;
+      source = ../zsh/zshrc;
       enable = true;
     };
     ".zprofile" = {
-      source = ../../zsh/zprofile;
+      source = ../zsh/zprofile;
       enable = true;
     };
     ".config/git" = {
-      source = ../../git;
+      source = ../git;
       enable = true;
     };
     ".config/atuin" = {
-      source = ../../atuin;
+      source = ../atuin;
       enable = true;
     };
     ".lesskey" = {
-      source = ../../less;
+      source = ../less;
       enable = true;
     };
     ".config/starship.toml" = {
-      source = ../../starship/starship.toml;
+      source = ../starship/starship.toml;
       enable = true;
     };
     ".config/scripts" = {
-      source = ../../scripts;
+      source = ../scripts;
       enable = true;
     };
     ".zsh/plugins/zsh-autosuggestions" = {

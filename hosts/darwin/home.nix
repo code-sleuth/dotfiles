@@ -7,8 +7,8 @@
 }:
 {
   imports = [
-    ./programs
-    ./shell.nix
+    ../../home/programs
+    ../../home/shell.nix
   ];
 
   home.stateVersion = "23.05";

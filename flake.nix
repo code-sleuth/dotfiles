@@ -39,7 +39,7 @@
           inherit inputs;
           unstablePkgs = linuxPkgs;
         };
-        modules = [ ./home/dev-1.nix ];
+        modules = [ ./hosts/linux/dev-1/home.nix ];
       };
 
       # Expose the package set, including overlays, for convenience.

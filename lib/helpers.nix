@@ -38,7 +38,7 @@
           home-manager.backupFileExtension = "backup";
           home-manager.extraSpecialArgs = { inherit inputs unstablePkgs; };
           home-manager.users.${username} = {
-            imports = [ ./../home/${username}.nix ];
+            imports = [ ./../hosts/darwin/home.nix ];
           };
         }
       ]

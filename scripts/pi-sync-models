@@ -15,7 +15,7 @@ Studio's facts; models you've deleted from LM Studio are dropped. To re-seed an
 existing model from scratch, delete its block and re-run.
 
 The file it writes is home-manager managed, so apply with:
-    cd ~/dotfiles/nix-darwin && just switch
+    cd ~/dotfiles && just switch
 
 Usage:
     pi-sync-models              write models.json + print a summary
@@ -170,7 +170,7 @@ def main():
         print("\n  skipped (not a chat model):")
         for sid, stype in skipped:
             print(f"    - {sid}  ({stype})")
-    print("\napply with:  cd ~/dotfiles/nix-darwin && just switch")
+    print("\napply with:  cd ~/dotfiles && just switch")
 
 
 if __name__ == "__main__":
