@@ -33,10 +33,6 @@
       source = ../../nix;
       enable = true;
     };
-    ".config/nix-darwin" = {
-      source = ../../nix-darwin;
-      enable = true;
-    };
     ".config/ghostty" = {
       source = ../../ghostty;
       enable = true;
