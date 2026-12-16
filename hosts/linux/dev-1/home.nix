@@ -51,14 +51,5 @@ in
     ${email} namespaces="git" ${signingKey}
   '';
 
-  programs.ssh = {
-    enable = true;
-    enableDefaultConfig = false;
-    settings."github.com" = {
-      IdentityFile = "${config.home.homeDirectory}/.ssh/homelab-read-only";
-      IdentitiesOnly = "yes";
-    };
-  };
-
   programs.home-manager.enable = true;
 }
