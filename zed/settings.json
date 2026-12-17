@@ -21,6 +21,12 @@
   "project_panel": {
     "dock": "right"
   },
+  "ssh_connections": [
+    {
+      "host": "dev-1",
+      "projects": [{ "paths": ["/work/code/Developer"] }]
+    }
+  ],
   "terminal": {
     "font_family": "JetBrainsMono Nerd Font",
     "dock": "bottom",
