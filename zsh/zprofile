@@ -91,4 +91,4 @@ export PATH="/opt/local/bin:/opt/local/sbin:$PATH"
 export PATH="$HOME/.local/share/solana/install/active_release/bin:$PATH"
 
 # ~/.local/bin: default install dir for `uv tool install` and similar
-export PATH="$PATH:/Users/code/.local/bin"
+export PATH="$PATH:$HOME/.local/bin"

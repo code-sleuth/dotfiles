@@ -411,7 +411,7 @@ export PATH="$HOME/.local/share/solana/install/active_release/bin:$PATH"
 export PATH="$HOME/.local/share/solana/install/releases/stable-f1c269ac192282e7e061735a473b861221974ea2/solana-release/bin/:$PATH"
 
 # ~/.local/bin: default install dir for `uv tool install` and similar
-export PATH="$PATH:/Users/code/.local/bin"
+export PATH="$PATH:$HOME/.local/bin"
 
 # bun completions
 [ -s "/Users/code/.bun/_bun" ] && source "/Users/code/.bun/_bun"
