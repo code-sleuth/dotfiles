@@ -292,10 +292,6 @@ bundle_id = "org.alacritty"
 action = "float"
 
 [[rules]]
-bundle_id = "com.cmuxterm.app"
-action = "float"
-
-[[rules]]
 bundle_id = "com.hnc.Discord"
 action = "float"
 

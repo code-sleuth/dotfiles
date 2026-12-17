@@ -21,7 +21,6 @@
       # "netbirdio/tap/netbird-ui"
       "obs"
       "zoom"
-      "cmux"
       "drawio"
       # "supacode"
       # "f/textream/textream"
