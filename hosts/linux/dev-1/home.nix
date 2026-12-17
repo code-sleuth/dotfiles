@@ -51,5 +51,13 @@ in
     ${email} namespaces="git" ${signingKey}
   '';
 
+  services.rex.enable = true;
+  programs.rex.config = ../../../rex/init.lua;
+
+  programs.ssh = {
+    enable = true;
+    enableDefaultConfig = false;
+  };
+
   programs.home-manager.enable = true;
 }

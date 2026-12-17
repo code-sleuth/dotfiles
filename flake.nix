@@ -14,6 +14,9 @@
 
     home-manager.url = "github:nix-community/home-manager";
     home-manager.inputs.nixpkgs.follows = "nixpkgs-darwin";
+
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
+    rex.inputs.nixpkgs.follows = "nixpkgs-unstable";
   };
 
   outputs = { ... }@inputs:
@@ -39,7 +42,10 @@
           inherit inputs;
           unstablePkgs = linuxPkgs;
         };
-        modules = [ ./hosts/linux/dev-1/home.nix ];
+        modules = [
+          inputs.rex.homeManagerModules.default
+          ./hosts/linux/dev-1/home.nix
+        ];
       };
 
       # Expose the package set, including overlays, for convenience.
