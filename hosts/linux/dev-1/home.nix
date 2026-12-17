@@ -51,7 +51,16 @@ in
     ${email} namespaces="git" ${signingKey}
   '';
 
-  services.rex.enable = true;
+  services.rex = {
+    enable = true;
+    tailscale = {
+      enable = true;
+      hostname = "rex-dev-1";
+      allowTailnetMembers = true;
+      advertiseTags = [ "tag:rex" ];
+      authKeyFile = "${config.home.homeDirectory}/.config/rex/tailscale-auth-key";
+    };
+  };
   programs.rex.config = ../../../rex/init.lua;
 
   programs.ssh = {
