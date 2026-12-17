@@ -29,6 +29,8 @@ in
     kind
     kubectl
     kubernetes-helm
+    nil
+    nixd
     perl
     ripgrep
     starship
