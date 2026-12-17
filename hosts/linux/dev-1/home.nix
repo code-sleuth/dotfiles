@@ -55,6 +55,13 @@ in
     ${email} namespaces="git" ${signingKey}
   '';
 
+  home.file.".config/zed/settings.json".text = builtins.toJSON {
+    lsp.gopls.binary = {
+      path = "${config.home.profileDirectory}/bin/gopls";
+      env.PATH = "${config.home.profileDirectory}/bin:/run/current-system/sw/bin";
+    };
+  };
+
   services.rex = {
     enable = true;
     tailscale = {
