@@ -16,6 +16,7 @@ in
 
   home.packages = with pkgs; [
     atuin
+    bun
     carapace
     cilium-cli
     delve
@@ -28,6 +29,7 @@ in
     kind
     kubectl
     kubernetes-helm
+    perl
     ripgrep
     starship
     yq-go
