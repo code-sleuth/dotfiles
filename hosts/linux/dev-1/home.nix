@@ -41,6 +41,7 @@ in
     ripgrep
     rustup
     starship
+    terraform
     yaml-language-server
     yq-go
     zoxide

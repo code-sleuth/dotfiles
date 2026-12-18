@@ -26,7 +26,10 @@
       system = "aarch64-darwin";
       stateVersion = "24.05";
       libx = import ./lib { inherit inputs outputs stateVersion; };
-      linuxPkgs = nixpkgs-unstable.legacyPackages.x86_64-linux;
+      linuxPkgs = import nixpkgs-unstable {
+        system = "x86_64-linux";
+        config.allowUnfreePredicate = pkg: builtins.elem (nixpkgs-unstable.lib.getName pkg) [ "terraform" ];
+      };
 
 
     in
