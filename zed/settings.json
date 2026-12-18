@@ -45,7 +45,22 @@
       }
     }
   },
+  "auto_install_extensions": {
+    "ansible": true,
+    "github-actions": true,
+    "helm": true
+  },
   "file_types": {
+    "Ansible": [
+      "**/ansible/playbooks/*.yml",
+      "**/ansible/playbooks/*.yaml",
+      "**/roles/*/defaults/*.yml",
+      "**/roles/*/handlers/*.yml",
+      "**/roles/*/meta/*.yml",
+      "**/roles/*/tasks/*.yml",
+      "**/roles/*/vars/*.yml"
+    ],
+    "GitHub Actions": ["**/.github/workflows/*.yml", "**/.github/workflows/*.yaml"],
     "Helm": [
       "**/templates/**/*.tpl",
       "**/templates/**/*.yaml",
