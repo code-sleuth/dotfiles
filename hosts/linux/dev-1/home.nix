@@ -65,6 +65,11 @@ in
       path = "${config.home.profileDirectory}/bin/gopls";
       env.PATH = "${config.home.profileDirectory}/bin:/run/current-system/sw/bin";
     };
+    lsp.clangd.binary.path = "${config.home.profileDirectory}/bin/clangd";
+    lsp.rust-analyzer.binary = {
+      path = "${config.home.profileDirectory}/bin/rust-analyzer";
+      env.PATH = "${config.home.homeDirectory}/.cargo/bin:${config.home.profileDirectory}/bin:/run/current-system/sw/bin";
+    };
   };
 
   services.rex = {
