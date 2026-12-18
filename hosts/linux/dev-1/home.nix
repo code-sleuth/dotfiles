@@ -31,6 +31,8 @@ in
     gdb
     gh
     go
+    just
+    just-lsp
     kind
     kubectl
     kubernetes-helm
