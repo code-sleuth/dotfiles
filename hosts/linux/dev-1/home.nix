@@ -19,20 +19,25 @@ in
     bun
     carapace
     cilium-cli
+    clang-tools
+    cmake
     delve
     diff-so-fancy
     eza
     fd
     fzf
+    gdb
     gh
     go
     kind
     kubectl
     kubernetes-helm
     nil
+    ninja
     nixd
     perl
     ripgrep
+    rustup
     starship
     yq-go
     zoxide
