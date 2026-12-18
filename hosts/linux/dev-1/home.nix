@@ -15,6 +15,8 @@ in
   home.stateVersion = "27.05";
 
   home.packages = with pkgs; [
+    ansible
+    ansible-lint
     atuin
     bun
     carapace
@@ -39,6 +41,7 @@ in
     ripgrep
     rustup
     starship
+    yaml-language-server
     yq-go
     zoxide
   ];
