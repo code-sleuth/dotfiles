@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ config, lib, pkgs, ... }:
 let
   email = "code.ibra@gmail.com";
   signingKey = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDZp/SASXTPIN1vwqNykbSaB796ysbhezGvFJFAwt1W5";
@@ -70,6 +70,9 @@ in
       path = "${config.home.profileDirectory}/bin/rust-analyzer";
       env.PATH = "${config.home.homeDirectory}/.cargo/bin:${config.home.profileDirectory}/bin:/run/current-system/sw/bin";
     };
+    languages = lib.genAttrs [ "C" "C++" "Objective-C" "Objective-C++" "Swift" ] (_: {
+      language_servers = [ "!sourcekit-lsp" "..." ];
+    });
   };
 
   services.rex = {
