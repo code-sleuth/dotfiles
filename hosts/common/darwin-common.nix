@@ -40,13 +40,6 @@
   nixpkgs = {
     config.allowUnfree = true;
     hostPlatform = lib.mkDefault system;
-    overlays = [
-      (final: prev: {
-        nushell = prev.nushell.overrideAttrs (oldAttrs: {
-          doCheck = false;
-        });
-      })
-    ];
   };
 
   # Use TouchID for sudo authentication. `reattach` re-attaches sudo to the

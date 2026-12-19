@@ -1,15 +1,5 @@
 { pkgs, ... }:
 {
-  nixpkgs.overlays = [
-    (final: prev: {
-      # helm 4.x moved tests from cmd/helm/ to pkg/cmd/; the nixpkgs 4.2.0
-      # preCheck still patches the old paths and fails
-      kubernetes-helm = prev.kubernetes-helm.overrideAttrs (oldAttrs: {
-        doCheck = false;
-      });
-    })
-  ];
-
   environment.systemPackages = with pkgs; [
     # Core System Utilities
     coreutils

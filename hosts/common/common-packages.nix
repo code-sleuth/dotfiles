@@ -5,15 +5,8 @@
 {
   nixpkgs.config.allowUnfree = true;
 
-  # Override fish to skip tests that fail on macOS
   nixpkgs.overlays = [
     (final: prev: {
-      fish = prev.fish.overrideAttrs (oldAttrs: {
-        doCheck = false;
-      });
-      direnv = prev.direnv.overrideAttrs (oldAttrs: {
-        env = (oldAttrs.env or { }) // { CGO_ENABLED = "1"; };
-      });
       bun = prev.bun.overrideAttrs (oldAttrs: rec {
         version = "1.4.5";
         src = prev.fetchurl {
