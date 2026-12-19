@@ -1,5 +1,4 @@
 { pkgs
-, masterPkgs
 , ...
 }:
 {
@@ -45,7 +44,7 @@
     golines
     golangci-lint
     bun
-    masterPkgs.herdr
+    herdr
 
     # Core System Utilities
     wget

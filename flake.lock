@@ -72,21 +72,6 @@
         "type": "github"
       }
     },
-    "nixpkgs-master": {
-      "locked": {
-        "lastModified": 1797691465,
-        "narHash": "sha256-+MqAfYT8R85EzemRrWYz/e0CjJOrlGZ5ACU9c1YI8zM=",
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "rev": "443559ae1e9d9d5b4f8d5ead0d415b5bd43fbdcd",
-        "type": "github"
-      },
-      "original": {
-        "owner": "NixOS",
-        "repo": "nixpkgs",
-        "type": "github"
-      }
-    },
     "nixpkgs-unstable": {
       "locked": {
         "lastModified": 1797460341,
@@ -126,7 +111,6 @@
         "nix-darwin": "nix-darwin",
         "nixpkgs": "nixpkgs",
         "nixpkgs-darwin": "nixpkgs-darwin",
-        "nixpkgs-master": "nixpkgs-master",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "rex": "rex"
       }
