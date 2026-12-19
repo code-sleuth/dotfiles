@@ -7,10 +7,10 @@
   nixpkgs.overlays = [
     (final: prev: {
       bun = prev.bun.overrideAttrs (oldAttrs: rec {
-        version = "1.4.5";
+        version = "1.5.0";
         src = prev.fetchurl {
           url = "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-darwin-aarch64.zip";
-          hash = "sha256-tda8LhPK8U5XyJZh6J79Bz/xYWW0G/5DiCYWQQYJzRA=";
+          hash = "sha256-8ZTCyXwYzzseVbW+hrzG8x2PthThltomaYbfRAJ+bmc=";
         };
       });
     })
