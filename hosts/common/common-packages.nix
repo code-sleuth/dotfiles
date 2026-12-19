@@ -41,7 +41,7 @@
     rustup
     go
     gotools
-    golines
+    # golines
     golangci-lint
     bun
     herdr

@@ -7,57 +7,57 @@
     gnused
     watch
     # flock
-    sshs
+    # sshs
 
     # Development Editors & IDEs
     vim
 
     # Version Control & Collaboration
-    lazygit
+    # lazygit
     diff-so-fancy
-    git-crypt
+    # git-crypt
 
     # Programming Languages & Runtimes
-    zig
+    # zig
     yarn
     pnpm
     nil # Nix language server
 
     # Rust Development Tools
-    cargo-audit
-    cargo-expand
-    cargo-edit
-    cargo-cache
-    grcov
+    # cargo-audit
+    # cargo-expand
+    # cargo-edit
+    # cargo-cache
+    # grcov
 
     # Build Systems & Compilation
     #cmake # nix pkg is at v3.31.7, i want v4
-    ninja
+    # ninja
     gnumake
     binutils
-    act
+    # act
 
     # Container & Virtualization
-    podman
+    # podman
     # podman-desktop
-    podman-compose
-    docker-compose
-    lima
+    # podman-compose
+    # docker-compose
+    # lima
     qemu
 
     # Kubernetes & Orchestration
     kubectl
     kubernetes-helm
-    kind
+    # kind
 
-    eksctl
+    # eksctl
 
     # DevOps & Automation
-    opentofu
+    # opentofu
     terraform
-    packer
+    # packer
     ansible
-    buildkit
+    # buildkit
 
     # Development Services
     # redis
@@ -70,40 +70,40 @@
 
     # System Monitoring & Analysis
     btop
-    nmap
-    ipmitool
-    capstone
+    # nmap
+    # ipmitool
+    # capstone
 
     # Media & Content Processing
     ffmpeg
     imagemagick
-    asciinema
+    # asciinema
 
     # Documentation & Reference
-    glow
-    tlrc
+    # glow
+    # tlrc
 
     # Productivity & Utilities
-    yazi
-    stow
+    # yazi
+    # stow
     ledger
     wakatime-cli
     when
     uv
 
     # Web Assembly (WASM)
-    wasm-pack
-    trunk
+    # wasm-pack
+    # trunk
 
     # Database Tools
-    dbmate
+    # dbmate
 
     # GUI Applications
-    alacritty
-    wezterm
+    # alacritty
+    # wezterm
 
     # Fun & Entertainment
-    cmatrix
+    # cmatrix
     # libusb1
   ];
 }

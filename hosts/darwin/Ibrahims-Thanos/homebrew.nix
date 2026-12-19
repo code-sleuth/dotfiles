@@ -47,12 +47,12 @@
 
       # Tools that may need homebrew versions for compatibility
       "nvm" # Node Version Manager
-      "opencode"
+      # "opencode"
       # "netbirdio/tap/netbird"
       "git-lfs"
 
       # Specialized tools not readily available in nix
-      "geni" # Network emulator
+      # "geni" # Network emulator
 
       # RISC-V development tools
       "riscv64-elf-binutils"
