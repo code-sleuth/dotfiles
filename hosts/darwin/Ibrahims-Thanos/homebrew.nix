@@ -6,21 +6,21 @@
       "google-chrome" # chrome
       "slack" # Team communication
       "discord" # Chat and voice communication
-      "qobuz" # Music streaming
+      # "qobuz" # Music streaming
       "spotify" # Music streaming
-      "notion" # Note-taking and productivity
+      # "notion" # Note-taking and productivity
       "notion-calendar" # Calendar app
       "obsidian" # Knowledge management
       # "plex" # media server
       # "jellyfin" # media server
       # "plex-media-server" # media server
-      "flutter"
+      # "flutter"
       # "claude-code"
       # "expressvpn"
       "tailscale-app"
       # "netbirdio/tap/netbird-ui"
-      "obs"
-      "zoom"
+      # "obs"
+      # "zoom"
       "drawio"
       # "supacode"
       # "f/textream/textream"
